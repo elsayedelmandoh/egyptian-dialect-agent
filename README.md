@@ -2,6 +2,8 @@
 
 Egyptian Dialect Voice Agent: faster-whisper hears the question, a Jais-3-7B agent loop with three tools answers, and tiny-voca speaks it back, fully local and CPU-only. Twenty Egyptian prompts scored by a deterministic rubric, a four-case tool-use check, and one measured spoken turn from a real recording.
 
+**Live demo:** https://elsayedelmandoh-egyptian-dialect-agent-demo.static.hf.space - the six recorded turns with the transcript, the tool calls and the timings for each one, and the three tools running in the browser.
+
 ## Demo
 
 Also on YouTube: [egyptian-dialect-agent: a fully local voice agent for Egyptian Arabic](https://youtu.be/V9nLXSnrWog).
