@@ -6,6 +6,8 @@ Egyptian Dialect Voice Agent: faster-whisper hears the question, a Jais-3-7B age
 
 Also on YouTube: [egyptian-dialect-agent: a fully local voice agent for Egyptian Arabic](https://youtu.be/V9nLXSnrWog).
 
+Kaggle notebook: [egyptian_dialect_agent_pipeline](https://www.kaggle.com/code/elsayedelmandoh/egyptian-dialect-agent-pipeline) - the pipeline run end to end on Kaggle.
+
 ## Table of Contents
 * [Overview](#overview)
 * [Key Features](#key-features)
