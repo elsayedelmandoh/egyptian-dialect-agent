@@ -11,6 +11,7 @@ Also on YouTube: [egyptian-dialect-agent: a fully local voice agent for Egyptian
 Kaggle notebook: [egyptian_dialect_agent_pipeline](https://www.kaggle.com/code/elsayedelmandoh/egyptian-dialect-agent-pipeline) - the pipeline run end to end on Kaggle.
 
 ## Table of Contents
+* [Demo](#demo)
 * [Overview](#overview)
 * [Key Features](#key-features)
 * [How it works](#how-it-works)
