@@ -10,7 +10,7 @@ Also on YouTube: [egyptian-dialect-agent: a fully local voice agent for Egyptian
 
 Kaggle notebook: [egyptian_dialect_agent_pipeline](https://www.kaggle.com/code/elsayedelmandoh/egyptian-dialect-agent-pipeline) - the pipeline run end to end on Kaggle.
 
-Weights & Biases: [egyptian-dialect-agent-pipeline](https://forge.coreweave.com/wandb/elsayedelmandoh7/egyptian-dialect-agent-pipeline) - the logged run of this notebook, [version 13](https://forge.coreweave.com/wandb/elsayedelmandoh7/egyptian-dialect-agent-pipeline/runs/xglyjman).
+Weights & Biases: [egyptian-dialect-agent-pipeline](https://forge.coreweave.com/wandb/elsayedelmandoh7/egyptian-dialect-agent-pipeline) - the logged run of this notebook ([run](https://forge.coreweave.com/wandb/elsayedelmandoh7/egyptian-dialect-agent-pipeline/runs/xglyjman)).
 
 ## Table of Contents
 * [Demo](#demo)
