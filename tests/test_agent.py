@@ -20,6 +20,19 @@ def test_calc_rejects_code():
         calc("__import__('os').system('echo hi')")
 
 
+def test_calc_power_still_works_for_normal_exponents():
+    assert calc("2**10") == "1024"
+    assert calc("9**0.5") == "3"
+    assert calc("2**-2") == "0.25"
+
+
+def test_calc_rejects_huge_powers_quickly():
+    for expression in ("10**10000", "9**9**9", "2**100000"):
+        with pytest.raises(ValueError):
+            calc(expression)
+    assert "error" in call_tool("calc", {"expression": "10**10000"})
+
+
 def test_lookup_place_found_and_missing():
     assert "مترو" in lookup_place("المعادي")
     assert "مفيش عندي" in lookup_place("مطعم الحسيني في المنصورة")
