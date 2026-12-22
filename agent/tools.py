@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import ast
 import json
+import math
 import operator
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -21,15 +22,35 @@ _OPS = {
     ast.Div: operator.truediv,
     ast.FloorDiv: operator.floordiv,
     ast.Mod: operator.mod,
-    ast.Pow: operator.pow,
 }
+
+# A model-supplied exponent must not be able to hang the turn by asking for
+# an integer with millions of digits (e.g. 10**10000 or 9**9**9). Cap the
+# estimated size of a power's result before computing it.
+_MAX_POW_RESULT_DIGITS = 1000
+_MAX_POW_EXPONENT = 10000
+
+
+def _pow(base: float, exponent: float) -> float:
+    if abs(exponent) > _MAX_POW_EXPONENT:
+        raise ValueError("exponent too large")
+    if exponent > 0 and abs(base) > 1:
+        estimated_digits = exponent * math.log10(abs(base))
+        if estimated_digits > _MAX_POW_RESULT_DIGITS:
+            raise ValueError("power result too large")
+    try:
+        return operator.pow(base, exponent)
+    except OverflowError as error:
+        raise ValueError("power result too large") from error
 
 
 def _eval(node: ast.AST) -> float:
     if isinstance(node, ast.Expression):
         return _eval(node.body)
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
         return node.value
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+        return _pow(_eval(node.left), _eval(node.right))
     if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
         return _OPS[type(node.op)](_eval(node.left), _eval(node.right))
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
