@@ -3,6 +3,6 @@
 # and PyAV 14 dropped that argument, so newer av breaks the audio decode.
 av>=11,<14
 faster-whisper>=1.0
-soundfile
-onnxruntime
+soundfile>=0.12
+onnxruntime>=1.17
 catt-tashkeel==1.0.2
